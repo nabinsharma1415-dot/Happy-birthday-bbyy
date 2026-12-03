@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Ojas, With All My Love</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap');
+:root{--pink:#f7c8d5;--rose:#bd627d;--deep:#542b3b;--cream:#fff8f8}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--deep);font-family:'DM Sans',sans-serif;background:radial-gradient(circle at 20% 10%,#fff 0,#fff1f4 38%,#f9dce4 100%);overflow-x:hidden}
+.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.heart{position:absolute;bottom:-40px;color:#e8a5b8;opacity:.35;animation:float 12s linear infinite}
+@keyframes float{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:28px 18px 60px}
+.screen{display:none;min-height:85vh;align-items:center;justify-content:center;flex-direction:column;text-align:center;animation:fade .6s ease}
+.screen.active{display:flex}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.panel{width:100%;background:#ffffffd9;border:1px solid #fff;box-shadow:0 18px 55px #a85b7420;border-radius:28px;padding:clamp(24px,5vw,44px);backdrop-filter:blur(10px)}
+.kicker{letter-spacing:.22em;text-transform:uppercase;color:var(--rose);font-size:.72rem;font-weight:600}
+h1,h2{font-family:'Playfair Display',serif;font-weight:600;line-height:1.15;margin:14px 0;color:#6b3549}
+h1{font-size:clamp(2.2rem,7vw,4rem)}h2{font-size:clamp(1.8rem,5vw,2.8rem)}
+p{line-height:1.8;font-size:1rem;color:#765565}
+.small{font-size:.88rem;color:#a17b89}
+input{width:100%;padding:15px 16px;border:1px solid #edc4d0;border-radius:14px;background:#fffafb;font:inherit;color:var(--deep);outline:none;margin:8px 0 14px}
+input:focus{border-color:var(--rose);box-shadow:0 0 0 3px #bd627d18}
+button{border:0;border-radius:999px;padding:14px 24px;background:linear-gradient(135deg,#c66e89,#a84f70);color:white;font:600  .95rem 'DM Sans',sans-serif;cursor:pointer;box-shadow:0 9px 22px #a84f7030;transition:.2s}
+button:hover{transform:translateY(-2px);filter:brightness(1.04)}
+button.secondary{background:#f7e4e9;color:#8e4b63;box-shadow:none}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.error{min-height:34px;color:#b14e6b;font-weight:600;margin:8px 0}
+.baby{font-size:4rem;display:block;margin:8px}
+.hero-photo{width:min(100%,430px);height:380px;object-fit:cover;border-radius:24px;box-shadow:0 15px 40px #6e344522;margin:18px auto}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.gallery figure{margin:0;background:#fff;border-radius:18px;padding:8px;box-shadow:0 8px 25px #8f536019}
+.gallery img{width:100%;height:230px;object-fit:cover;border-radius:13px;display:block}
+.gallery figcaption{padding:9px 4px 5px;font-size:.84rem;color:#8a596b}
+.quote{font-family:'Playfair Display',serif;font-size:1.3rem;line-height:1.65;color:#85475d}
+.letter{text-align:left;background:#fff9fa;border-radius:20px;padding:22px;border:1px solid #f5dce3}
+.letter p{margin:0 0 14px}
+.progress{font-size:.78rem;letter-spacing:.12em;color:#b57a8c;margin-bottom:18px}
+footer{text-align:center;color:#b07e8e;font-size:.8rem;padding:20px}
+@media(max-width:520px){.gallery{grid-template-columns:1fr}.gallery img{height:300px}.hero-photo{height:330px}.panel{padding:24px 18px}}
+</style>
+</head>
+<body>
+<div class="hearts" id="hearts"></div>
+<main>
+  <section class="screen active" id="lock-date">
+    <div class="panel">
+      <div class="kicker">A little secret, just for you</div>
+      <h1>Hey, my mrs.sharma 💗</h1>
+      <p>Before you enter, prove that you remember one of our most special days.</p>
+      <h2 style="font-size:1.55rem">When did we first meet?</h2>
+      <input id="meetDate" type="date" aria-label="Our first meeting date">
+      <div class="error" id="dateError"></div>
+      <button onclick="checkDate()">Unlock my heart</button>
+      <p class="small">A tiny key to a very big love.</p>
+    </div>
+  </section>
+
+  <section class="screen" id="lock-kiss">
+    <div class="panel">
+      <div class="kicker">One more little memory</div>
+      <h1>Where was our first kiss? 💋</h1>
+      <p>Choose the place that lives forever in my heart.</p>
+      <div class="actions" style="flex-direction:column;max-width:260px;margin:20px auto">
+        <button class="secondary" onclick="checkKiss('Hostel')">Hostel</button>
+        <button class="secondary" onclick="checkKiss('Club')">Club</button>
+        <button class="secondary" onclick="checkKiss('Beach')">Beach</button>
+      </div>
+      <div class="error" id="kissError"></div>
+    </div>
+  </section>
+
+  <section class="screen" id="welcome">
+    <div class="panel">
+      <div class="kicker">You made it, birthday girl</div>
+      <h1>Happy Birthday, Ojas! 🎂</h1>
+      <p class="quote">“If I could wrap my love into a gift, you would never have to open another present.”</p>
+      <img class="hero-photo" src="photos/memory-6.webp" alt="A favourite photo of us">
+      <p>Today is all about you — your smile, your beautiful heart, and every little thing that makes you my favourite person.</p>
+      <button onclick="show('memories')">Come see our little world →</button>
+    </div>
+  </section>
+
+  <section class="screen" id="memories">
+    <div class="panel">
+      <div class="progress">CHAPTER 01 · OUR LITTLE WORLD</div>
+      <div class="kicker">A few moments, a million feelings</div>
+      <h2>Our memories 📸</h2>
+      <p>Every picture holds a moment I wish I could pause and keep forever.</p>
+      <div class="gallery">
+        <figure><img src="photos/memory-1.jpeg" alt="A close and cosy moment together"><figcaption>My favourite place is close to you.</figcaption></figure>
+        <figure><img src="photos/memory-2.jpeg" alt="A memory together"><figcaption>Even ordinary days become special with you.</figcaption></figure>
+        <figure><img src="photos/memory-3.jpeg" alt="A quiet moment together"><figcaption>Little moments I replay in my head.</figcaption></figure>
+        <figure><img src="photos/memory-4.jpeg" alt="A day out together"><figcaption>My favourite kind of day: one with you.</figcaption></figure>
+        <figure><img src="photos/memory-5.jpeg" alt="A sweet selfie together"><figcaption>Two smiles, one beautiful story.</figcaption></figure>
+        <figure><img src="photos/memory-6.webp" alt="A rainy day together"><figcaption>Even the rain feels warmer with you.</figcaption></figure>
+      </div>
+      <div class="actions"><button onclick="show('firstkiss')">Next memory →</button></div>
+    </div>
+  </section>
+
+  <section class="screen" id="firstkiss">
+    <div class="panel">
+      <div class="progress">CHAPTER 02 · THE BEACH</div>
+      <div class="kicker">A moment I keep close</div>
+      <h2>Our first kiss 💋</h2>
+      <p class="quote">“The world could have been making a thousand sounds, but in that moment, all I remember is you.”</p>
+      <p>I don't know if you remember every little detail the way I do. But I know that moment became one of the sweetest chapters of my life. If I could go back, I would choose that moment — and you — all over again.</p>
+      <button onclick="show('letter')">A letter for you →</button>
+    </div>
+  </section>
+
+  <section class="screen" id="letter">
+    <div class="panel">
+      <div class="progress">CHAPTER 03 · FROM MY HEART</div>
+      <div class="kicker">A letter for my favourite person</div>
+      <h2>To my Ojas,</h2>
+      <div class="letter">
+        <p>Happy birthday, my love. ❤️</p>
+        <p>I wish I could be beside you today, hold your hand, look into your eyes, and tell you all of this without a screen between us. Distance may keep us in different places, but it can never change how close you are to my heart.</p>
+        <p>Thank you for being my comfort, my happiness, my favourite notification, and the person who can make an ordinary day feel beautiful. I love your smile, your little habits, your strength, and even the silly moments that become our best memories.</p>
+        <p>I can't promise every day will be perfect, but I promise to keep choosing you, listening to you, supporting you, and finding reasons to make you smile. Until the day distance is just a story we tell, please remember that you are loved — more than these words can ever explain.</p>
+        <p>Always yours,<br><strong>Your Nabin 💗</strong></p>
+      </div>
+      <div class="actions"><button onclick="show('wishes')">Your birthday wishes →</button></div>
+    </div>
+  </section>
+
+  <section class="screen" id="wishes">
+    <div class="panel">
+      <div class="kicker">A whole universe of wishes</div>
+      <h2>May this year be gentle with you ✨</h2>
+      <p>May you get every opportunity you dream of, every reason to feel proud of yourself, good health, peaceful days, loud laughter, and a thousand little surprises.</p>
+      <p class="quote">And whenever life gets heavy, I hope you remember you never have to face it feeling unloved. I'm cheering for you, always.</p>
+      <div style="font-size:2.2rem;margin:20px">🌷 💗 🥂 🎂 🌙</div>
+      <button onclick="show('forever')">One last thing… →</button>
+    </div>
+  </section>
+
+  <section class="screen" id="forever">
+    <div class="panel">
+      <div class="kicker">Our next chapters are waiting</div>
+      <h1>Us. Always. ♾️</h1>
+      <img class="hero-photo" src="photos/memory-5.jpeg" alt="Us together">
+      <p class="quote">“One day, there won't be miles between us — just your hand in mine.”</p>
+      <p>Happy birthday again, my mrs.sharma. Thank you for being part of my story. I can't wait to make many more memories with you.</p>
+      <h2 style="font-size:1.8rem">I love you, Ojas. ❤️</h2>
+      <button onclick="show('welcome')">Read it all again ↻</button>
+    </div>
+  </section>
+  <footer>Made with all my love · For Ojas, from Nabin 💗</footer>
+</main>
+<script>
+const screenIds=['lock-date','lock-kiss','welcome','memories','firstkiss','letter','wishes','forever'];
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+function checkDate(){
+ const v=document.getElementById('meetDate').value;
+ const e=document.getElementById('dateError');
+ if(v==='2025-09-03'){e.textContent='';show('lock-kiss');}
+ else{e.textContent='Baby, how could you forget? 😭 Try our special date again.';}
+}
+function checkKiss(place){
+ const e=document.getElementById('kissError');
+ if(place==='Beach'){e.textContent='You remembered! 🥹❤️';setTimeout(()=>show('welcome'),650);}
+ else{e.innerHTML='<span class="baby">😭👶</span>Baby, how could you forget our first kiss? I’m telling your future Mr. Sharma! 😭😂';}
+}
+for(let i=0;i<18;i++){const h=document.createElement('span');h.className='heart';h.textContent='♥';h.style.left=Math.random()*100+'%';h.style.animationDelay=(Math.random()*12)+'s';h.style.animationDuration=(9+Math.random()*9)+'s';h.style.fontSize=(14+Math.random()*22)+'px';document.getElementById('hearts').appendChild(h);}
+</script>
+</body>
+</html>
